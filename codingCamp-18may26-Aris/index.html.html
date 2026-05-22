@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Dashboard</title>
+    <style>
+    :root[data-theme="dark"] {
+        --bg-color: #121212;
+        --card-bg: #1e1e1e;
+        --text-color: #ffffff;
+        --border-color: #333333;
+    }
+    :root[data-theme="light"] {
+        --bg-color: #f5f5f5;
+        --card-bg: #ffffff;
+        --text-color: #333333;
+        --border-color: #dddddd;
+    }
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 20px;
+        transition: all 0.3s ease;
+    }
+    .dashboard-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+    #time-display { font-size: 3rem; margin: 0; color: #00adb5; }
+    #date-display { margin: 5px 0; color: #888; }
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    .card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h3 { margin-top: 0; color: #00adb5; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+    .timer-display { font-size: 4rem; text-align: center; margin: 20px 0; font-weight: bold; }
+    .timer-controls, #todo-form, #link-form { 
+    display: flex; 
+    gap: 10px; 
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+}
+    input[type="text"], input[type="url"] {
+        flex: 1;
+        min-width: 120px;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--text-color);
+    }
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        background-color: #00adb5;
+        color: white;
+        font-weight: bold;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-danger { background-color: #ff2e63; }
+    .btn-secondary { background-color: #eaeaea; color: #333; }
+    ul { list-style: none; padding: 0; }
+    li {
+        padding: 10px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .links-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .links-grid a {
+        background: #00adb5;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header-section">
+            <div class="greeting-box">
+                <h1 id="time-display">00:00:00</h1>
+                <p id="date-display">Loading date...</p>
+                <h2 id="greeting-text">Loading greeting... <span id="name-display" contenteditable="true">[Klik untuk isi nama]</span></h2>
+            </div>
+            <button id="theme-toggle-btn">Toggle Light Mode</button>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="card timer-card">
+                <h3>Focus Timer</h3>
+                <div class="timer-display" id="countdown-display">25:00</div>
+                <div class="timer-controls">
+                    <button id="start-timer-btn" class="btn-success">Start</button>
+                    <button id="stop-timer-btn" class="btn-danger">Stop</button>
+                    <button id="reset-timer-btn" class="btn-secondary">Reset</button>
+                </div>
+            </section>
+
+            <section class="card todo-card">
+                <h3>To-Do List</h3>
+                <form id="todo-form">
+                    <input type="text" id="todo-input" placeholder="Add a new task..." required autocomplete="off">
+                    <button type="submit">Add</button>
+                </form>
+                <p id="error-message" class="error-text" style="display: none;">Task already exists!</p>
+                <ul id="todo-list-container"></ul>
+            </section>
+
+            <section class="card links-card">
+                <h3>Quick Links</h3>
+                <form id="link-form">
+                    <input type="text" id="link-name-input" placeholder="Site Name (e.g. Google)" required>
+                    <input type="url" id="link-url-input" placeholder="URL (https://...)" required>
+                    <button type="submit">Add Link</button>
+                </form>
+                <div id="links-container" class="links-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
